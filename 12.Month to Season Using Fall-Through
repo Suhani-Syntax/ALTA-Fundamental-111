@@ -1,0 +1,45 @@
+//Write a program that takes a month number (1-12) and prints its season (Winter, Summer, Monsoon, Autumn) using switch-case with intentional fall-through so multiple month cases share one season block.
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    int month;
+    cin >> month;
+
+    switch (month) {
+        // Winter: December, January, February
+        case 12:
+        case 1:
+        case 2:
+            cout << "Winter" << endl;
+            break;
+
+        // Summer: March, April, May
+        case 3:
+        case 4:
+        case 5:
+            cout << "Summer" << endl;
+            break;
+
+        // Monsoon: June, July, August, September
+        case 6:
+        case 7:
+        case 8:
+        case 9:
+            cout << "Monsoon" << endl;
+            break;
+
+        // Autumn: October, November
+        case 10:
+        case 11:
+            cout << "Autumn" << endl;
+            break;
+
+        default:
+            cout << "Invalid month" << endl;
+            break;
+    }
+
+    return 0;
+}
