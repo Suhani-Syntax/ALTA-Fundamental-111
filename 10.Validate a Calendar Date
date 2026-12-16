@@ -1,0 +1,32 @@
+//Write a program that checks whether a given day, month, and year form a valid calendar date, using if-else to account for the correct number of days in each month and leap years for February. Input: 30 2 2024  Output: Invalid Date
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    int day = 30, month = 2, year = 2024;
+    int maxDays = 0;
+
+    if (year < 1 || month < 1 || month > 12 || day < 1) {
+        cout << "Invalid Date" << endl;
+    } else {
+        if (month == 2) {
+            if ((year % 4 == 0 && year % 100 != 0) || (year % 400 == 0)) {
+                maxDays = 29;
+            } else {
+                maxDays = 28;
+            }
+        } else if (month == 4 || month == 6 || month == 9 || month == 11) {
+            maxDays = 30;
+        } else {
+            maxDays = 31;
+        }
+        if (day <= maxDays) {
+            cout << "Valid Date" << endl;
+        } else {
+            cout << "Invalid Date" << endl;
+        }
+    }
+
+    return 0;
+}
