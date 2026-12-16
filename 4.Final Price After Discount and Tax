@@ -1,0 +1,14 @@
+//Write a program that calculates the final price of an item after applying a 10% discount, then adding 18% tax on the discounted price. Input: price = 1000  Output: 1062
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    double price = 1000;
+    double discounted_price = price * 0.90;
+    double final_price = discounted_price * 1.18;
+
+    cout << final_price << endl;
+
+    return 0;
+}
