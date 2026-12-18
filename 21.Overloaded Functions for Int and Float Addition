@@ -1,0 +1,19 @@
+// Write two functions with the same name -- one that takes two integers and returns their sum, and another that takes two floating-point numbers and returns their sum (function overloading). If your language does not support overloading, simulate it with two clearly different function names and explain the limitation.
+
+#include <iostream>
+using namespace std;
+
+int add(int a, int b) {
+    return a + b;
+}
+
+double add(double a, double b) {
+    return a + b;
+}
+
+int main() {
+    cout << "Sum of integers: " << add(5, 10) << endl;
+    cout << "Sum of floats: " << add(3.5, 2.7) << endl;
+
+    return 0;
+}
