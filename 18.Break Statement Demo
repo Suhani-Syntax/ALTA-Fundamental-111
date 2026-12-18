@@ -1,0 +1,18 @@
+//Write a program that loops through numbers starting from 1 and stops (using break) as soon as it finds the first number divisible by 7, printing that number.
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    int i = 1;
+
+    while (true) {
+        if (i % 7 == 0) {
+            cout << i << endl;
+            break; 
+        }
+        i++;
+    }
+
+    return 0;
+}
