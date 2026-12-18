@@ -1,0 +1,26 @@
+// Write a program that declares an array with 5 fixed values in code, prints the element at a given index, then changes the value at another given index and prints the full array again. Input: array=[10,20,30,40,50], read index=2, change index=0 to 99  Output: Read: 30, Updated array: 99 20 30 40 50
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    int arr[5] = {10, 20, 30, 40, 50};
+    int readIndex = 2;
+    int changeIndex = 0;
+    int newValue = 99;
+
+    // 1. Print the element at the given read index
+    cout << "Read: " << arr[readIndex] << endl;
+
+    // 2. Update the value at the given change index
+    arr[changeIndex] = newValue;
+
+    // 3. Print the updated array
+    cout << "Updated array: ";
+    for (int i = 0; i < 5; i++) {
+        cout << arr[i] << " ";
+    }
+    cout << endl;
+
+    return 0;
+}
