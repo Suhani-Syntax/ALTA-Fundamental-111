@@ -1,0 +1,44 @@
+//Given an array and an integer d, rotate the array to the left by d positions. Input: [1,2,3,4,5], d=2  Output: [3,4,5,1,2]
+
+#include <iostream>
+#include <vector>
+#include <algorithm> // for swap()
+using namespace std;
+
+// Helper function to reverse a subarray from index left to right
+void reverseRange(vector<int>& arr, int left, int right) {
+    while (left < right) {
+        swap(arr[left], arr[right]);
+        left++;
+        right--;
+    }
+}
+
+void rotateLeft(vector<int>& arr, int d) {
+    int n = arr.size();
+    if (n == 0) return;
+
+    // Handle cases where d >= n
+    d = d % n;
+    if (d == 0) return;
+
+    // Step 1: Reverse the first d elements
+    reverseRange(arr, 0, d - 1);
+
+    // Step 2: Reverse the remaining n - d elements
+    reverseRange(arr, d, n - 1);
+
+    // Step 3: Reverse the entire array
+    reverseRange(arr, 0, n - 1);
+}
+
+int main() {
+    vector<int> arr = {1, 2, 3, 4, 5};
+    int d = 2;
+    rotateLeft(arr, d);
+
+    for (int num : arr) {
+        cout << num << " "; // Output: 3 4 5 1 2
+    }
+    return 0;
+}
