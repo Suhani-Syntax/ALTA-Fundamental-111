@@ -1,0 +1,32 @@
+// Given an array of integers, find the second largest distinct element. If it doesn't exist, return -1. Input: [12,35,1,10,34,1]  Output: 34
+
+#include <iostream>
+#include <vector>
+#include <climits>
+using namespace std;
+
+int getSecondLargest(vector<int>& arr) {
+    int first = INT_MIN;
+    int second = INT_MIN;
+
+    for (int num : arr) {
+        if (num > first) {
+            // Current number is the new largest; push old largest to second
+            second = first;
+            first = num;
+        } 
+        else if (num > second && num != first) {
+            // Current number is smaller than first, but larger than second
+            second = num;
+        }
+    }
+
+    // If second was never updated, no second largest distinct element exists
+    return (second == INT_MIN) ? -1 : second;
+}
+
+int main() {
+    vector<int> arr = {12, 35, 1, 10, 34, 1};
+    cout << getSecondLargest(arr) << endl; // Output: 34
+    return 0;
+}
