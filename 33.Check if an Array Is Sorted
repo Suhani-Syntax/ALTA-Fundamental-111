@@ -1,0 +1,21 @@
+//Given an array, check whether it is sorted in non-decreasing order. Input: [10,20,30]  Output: true
+
+#include <iostream>
+#include <vector>
+using namespace std;
+
+bool isSorted(vector<int>& arr) {
+    // Start from index 1 and compare with the previous element
+    for (int i = 1; i < arr.size(); i++) {
+        if (arr[i] < arr[i - 1]) {
+            return false; // Found an out-of-order pair
+        }
+    }
+    return true;
+}
+
+int main() {
+    vector<int> arr = {10, 20, 30};
+    cout << boolalpha << isSorted(arr) << endl; // Output: true
+    return 0;
+}
