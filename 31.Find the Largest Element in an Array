@@ -1,0 +1,25 @@
+// Given an array of integers, find and return the largest element. Input: [10, 20, 4]  Output: 20
+
+#include <iostream>
+#include <vector>
+using namespace std;
+
+int findLargest(vector<int>& arr) {
+    // Assume the first element is the largest initially
+    int maxVal = arr[0];
+
+    // Loop through the rest of the array
+    for (int i = 1; i < arr.size(); i++) {
+        if (arr[i] > maxVal) {
+            maxVal = arr[i]; // Update maxVal if a larger element is found
+        }
+    }
+
+    return maxVal;
+}
+
+int main() {
+    vector<int> arr = {10, 20, 4};
+    cout << findLargest(arr) << endl; // Output: 20
+    return 0;
+}
